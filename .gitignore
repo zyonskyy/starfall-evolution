@@ -1,0 +1,7 @@
+/target
+*.apk
+*.aab
+*.keystore
+android/android.jar
+.DS_Store
+*.idsig

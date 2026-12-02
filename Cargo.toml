@@ -1,0 +1,32 @@
+[package]
+name = "starfall-evolution"
+version = "0.1.0"
+edition = "2021"
+description = "Starfall: Evolution - a lightweight galaxy survivor with celestial evolution"
+license = "MIT"
+
+[dependencies]
+macroquad = "0.4"
+
+[lib]
+name = "starfall_evolution"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[package.metadata.android]
+package_name = "com.starfall.evolution"
+apk_name = "starfall-evolution"
+min_sdk_version = 24
